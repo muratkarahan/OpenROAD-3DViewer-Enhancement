@@ -526,6 +526,35 @@ void select_marker_category(const char* name)
   select_marker_category(get_block()->findMarkerCategory(name));
 }
 
+void set_3d_view(const char* view_type)
+{
+  if (!check_gui("set_3d_view")) {
+    return;
+  }
+  auto gui = gui::Gui::get();
+  std::string vtype(view_type);
+  if (vtype == "isometric" || vtype == "iso") {
+    gui->set3DViewIsometric();
+  } else if (vtype == "top") {
+    gui->set3DViewTop();
+  } else if (vtype == "front") {
+    gui->set3DViewFront();
+  } else if (vtype == "side") {
+    gui->set3DViewSide();
+  } else if (vtype == "reset") {
+    gui->reset3DView();
+  }
+}
+
+void set_3d_zoom(float distance)
+{
+  if (!check_gui("set_3d_zoom")) {
+    return;
+  }
+  auto gui = gui::Gui::get();
+  gui->set3DZoom(distance);
+}
+
 void show_widget(const char* name)
 {
   if (!check_gui("show_widget")) {

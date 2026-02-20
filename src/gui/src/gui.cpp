@@ -8,6 +8,9 @@
 #include <QPushButton>
 #include <QString>
 #include <QWidget>
+#include <QDockWidget>
+#include <QTabBar>
+#include <QMainWindow>
 #include <algorithm>
 #include <any>
 #include <cstddef>
@@ -42,6 +45,7 @@
 #include "inspector.h"
 #include "layoutViewer.h"
 #include "mainWindow.h"
+#include "chiplet3DWidget.h"
 #include "odb/db.h"
 #include "odb/dbObject.h"
 #include "odb/dbShape.h"
@@ -915,8 +919,70 @@ void Gui::showWidget(const std::string& name, bool show)
   if (show) {
     widget->show();
     widget->raise();
+    // For tabified dock widgets, raise() alone doesn't activate the tab.
+    // We need to find the QTabBar and set the current index.
+    auto* dock = qobject_cast<QDockWidget*>(widget);
+    if (dock && main_window) {
+      const QString title = dock->windowTitle();
+      for (auto* tabBar : main_window->findChildren<QTabBar*>()) {
+        for (int i = 0; i < tabBar->count(); i++) {
+          if (tabBar->tabText(i) == title) {
+            tabBar->setCurrentIndex(i);
+            return;
+          }
+        }
+      }
+    }
   } else {
     widget->hide();
+  }
+}
+
+void Gui::set3DViewIsometric()
+{
+  if (main_window) {
+    auto* mw = qobject_cast<MainWindow*>(main_window);
+    if (mw) mw->getChiplet3DViewer()->setIsometricView();
+  }
+}
+
+void Gui::set3DViewTop()
+{
+  if (main_window) {
+    auto* mw = qobject_cast<MainWindow*>(main_window);
+    if (mw) mw->getChiplet3DViewer()->setTopView();
+  }
+}
+
+void Gui::set3DViewFront()
+{
+  if (main_window) {
+    auto* mw = qobject_cast<MainWindow*>(main_window);
+    if (mw) mw->getChiplet3DViewer()->setFrontView();
+  }
+}
+
+void Gui::set3DViewSide()
+{
+  if (main_window) {
+    auto* mw = qobject_cast<MainWindow*>(main_window);
+    if (mw) mw->getChiplet3DViewer()->setSideView();
+  }
+}
+
+void Gui::set3DZoom(float distance)
+{
+  if (main_window) {
+    auto* mw = qobject_cast<MainWindow*>(main_window);
+    if (mw) mw->getChiplet3DViewer()->setZoomDistance(distance);
+  }
+}
+
+void Gui::reset3DView()
+{
+  if (main_window) {
+    auto* mw = qobject_cast<MainWindow*>(main_window);
+    if (mw) mw->getChiplet3DViewer()->resetView();
   }
 }
 

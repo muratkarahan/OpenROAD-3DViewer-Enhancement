@@ -147,7 +147,7 @@ MainWindow::MainWindow(bool load_settings, QWidget* parent)
 
   drc_viewer_->hide();
   clock_viewer_->hide();
-  chiplet_dock_->hide();
+  // chiplet_dock_->hide(); // Show 3D Viewer by default
 
   // Hook up all the signals/slots
   connect(viewers_,

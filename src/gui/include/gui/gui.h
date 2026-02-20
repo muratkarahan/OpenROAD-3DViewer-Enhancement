@@ -877,6 +877,14 @@ class Gui
   // show/hide widgets
   void showWidget(const std::string& name, bool show);
 
+  // 3D Viewer camera controls
+  void set3DViewIsometric();
+  void set3DViewTop();
+  void set3DViewFront();
+  void set3DViewSide();
+  void set3DZoom(float distance);
+  void reset3DView();
+
   // trigger actions in the GUI
   void triggerAction(const std::string& name);
 
